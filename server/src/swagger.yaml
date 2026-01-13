@@ -1,0 +1,99 @@
+openapi: 3.0.0
+info:
+  title: MangaCloud API
+  description: Enterprise-grade API for accessing Manga data, chapters, and reviews. Powered by Jikan API.
+  version: 2.0.0
+servers:
+  - url: http://localhost:3000
+    description: Local Development Server
+
+paths:
+  /api/manga:
+    get:
+      summary: Search Manga
+      description: Search for manga by title or get a list of top manga.
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+          description: Search query (e.g. "Naruto")
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+          description: Number of results per page
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+
+  /api/manga/{id}:
+    get:
+      summary: Get Manga Details
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The ID of the manga
+      responses:
+        '200':
+          description: Detailed manga information
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+
+  /api/manga/{id}/reviews:
+    get:
+      summary: Get Manga Reviews
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of reviews
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+
+  /api/manga/{id}/recommendations:
+    get:
+      summary: Get Manga Recommendations
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of recommendations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
