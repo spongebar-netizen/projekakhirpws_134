@@ -15,3 +15,4 @@ async function inspect() {
     finally { await sequelize.close(); }
 }
 inspect();
+
